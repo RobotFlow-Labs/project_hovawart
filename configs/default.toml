@@ -1,0 +1,46 @@
+[project]
+name = "anima_hovawart"
+codename = "HOVAWART"
+wave = 10
+theme = "WARDOG"
+
+[paper]
+title = "SafeLand: Safe Autonomous Landing with Bayesian Semantic Mapping"
+arxiv_id = "2603.17430"
+github = "https://github.com/markus-42/SafeLand"
+
+[compute]
+backend = "auto"  # mlx | cuda | auto
+batch_size_mlx = 4
+batch_size_cuda = 16
+
+[mapping]
+grid_height = 128
+grid_width = 128
+resolution_m_per_cell = 0.25
+bayes_decay_alpha = 0.1
+person_class = "Person"
+safe_classes = ["Grass", "Dirt", "Gravel"]
+
+[yolo26]
+# Mandatory adaptation layer: if a detector is used for human veto, use YOLO26.
+model = "yolo26m.pt"
+finetuned = "yolo26m-uav.pt"
+imgsz = 640
+person_label = "person"
+
+[training]
+epochs = 100
+lr = 0.001
+optimizer = "musgd"  # YOLO26 default
+
+[landing]
+search_altitude_m = 15.0
+min_radius_altitude_m = 5.0
+commit_altitude_m = 2.0
+safety_radius_m = 3.0
+pause_timeout_s = 5.0
+
+[paths]
+dataset_volume = "/Volumes/AIFlowDev/RobotFlowLabs/datasets/"
+papers = "/Volumes/AIFlowDev/RobotFlowLabs/papers/"

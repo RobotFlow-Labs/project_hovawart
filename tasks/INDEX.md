@@ -1,0 +1,25 @@
+# HOVAWART Task Index
+
+Execution order:
+
+- [ ] [`PRD-0101.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0101.md)
+- [ ] [`PRD-0102.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0102.md)
+- [ ] [`PRD-0103.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0103.md)
+- [ ] [`PRD-0201.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0201.md)
+- [ ] [`PRD-0202.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0202.md)
+- [ ] [`PRD-0203.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0203.md)
+- [ ] [`PRD-0301.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0301.md)
+- [ ] [`PRD-0302.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0302.md)
+- [ ] [`PRD-0303.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0303.md)
+- [ ] [`PRD-0401.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0401.md)
+- [ ] [`PRD-0402.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0402.md)
+- [ ] [`PRD-0403.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0403.md)
+- [ ] [`PRD-0501.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0501.md)
+- [ ] [`PRD-0502.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0502.md)
+- [ ] [`PRD-0503.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0503.md)
+- [ ] [`PRD-0601.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0601.md)
+- [ ] [`PRD-0602.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0602.md)
+- [ ] [`PRD-0603.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0603.md)
+- [ ] [`PRD-0701.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0701.md)
+- [ ] [`PRD-0702.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0702.md)
+- [ ] [`PRD-0703.md`](/Users/ilessio/Development/AIFLOWLABS/projects/anima-modules/april_03_2026/wave-10/project_hovawart/tasks/PRD-0703.md)
