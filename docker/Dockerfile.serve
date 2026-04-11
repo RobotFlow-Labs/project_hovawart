@@ -1,0 +1,49 @@
+# HOVAWART SafeLand serving image.
+#
+# This image is the FastAPI service boundary for the ANIMA stack.  It does
+# NOT ship training dependencies — training runs through `scripts/train.py`
+# on the GPU server directly (see docker/Dockerfile for the full training
+# image once weights are unblocked).
+#
+# Build:
+#   docker build -f docker/Dockerfile.serve -t anima-hovawart:serve .
+# Run:
+#   docker run --rm -p 8000:8000 \
+#     -v /mnt/forge-data/models/safeland:/opt/weights:ro \
+#     -e HOVAWART_WEIGHTS=/opt/weights/segformer_mit_b3_fp32.pth \
+#     anima-hovawart:serve
+
+FROM python:3.11-slim AS base
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    HOVAWART_CONFIG=/app/configs/default.toml
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 curl \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install runtime deps first so image layers cache well.
+COPY pyproject.toml README.md ./
+RUN pip install --upgrade pip \
+ && pip install \
+      "numpy" \
+      "opencv-python-headless>=4.8" \
+      "pydantic>=2" \
+      "pydantic-settings" \
+      "fastapi>=0.110" \
+      "uvicorn[standard]>=0.27"
+
+COPY src/ ./src/
+COPY configs/ ./configs/
+RUN pip install -e . --no-deps
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+  CMD curl -fsS http://localhost:8000/health || exit 1
+
+CMD ["uvicorn", "anima_hovawart.api:build_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

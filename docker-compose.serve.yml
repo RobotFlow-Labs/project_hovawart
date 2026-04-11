@@ -1,0 +1,36 @@
+# HOVAWART SafeLand serving stack.
+#
+# Brings up the FastAPI inference service with optional SegFormer weights
+# mounted read-only from /mnt/forge-data/models/safeland.  The /ready
+# endpoint reports "degraded" until HOVAWART_WEIGHTS points at a real file,
+# so the stack still boots even when the weights volume is empty.
+
+version: "3.9"
+
+services:
+  hovawart-serve:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.serve
+    image: anima-hovawart:serve
+    container_name: anima-hovawart-serve
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - HOVAWART_CONFIG=/app/configs/default.toml
+      - HOVAWART_WEIGHTS=/opt/weights/segformer_mit_b3_fp32.pth
+      - ANIMA_BACKEND=cpu
+    volumes:
+      - type: bind
+        source: /mnt/forge-data/models/safeland
+        target: /opt/weights
+        read_only: true
+        bind:
+          create_host_path: true
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
