@@ -3,6 +3,9 @@
 Resume rule: Read this file COMPLETELY before writing any code.
 This project covers exactly ONE paper: SafeLand: Safe Autonomous Landing with Bayesian Semantic Mapping.
 
+> Last updated: 2026-04-11
+> MVP Readiness: 70% (build complete, training blocked)
+
 ## 1. Working Rules
 - Work only inside `project_hovawart/`
 - This wave has 33 parallel projects, 33 papers, 33 agents
@@ -19,61 +22,70 @@ This project covers exactly ONE paper: SafeLand: Safe Autonomous Landing with Ba
 - **Repo**: https://github.com/markus-42/SafeLand
 - **Compute**: GPU-NEED
 - **Defense Score**: 40/50
-- **Verification status**: PARTIAL
+- **Verification status**: PARTIAL (see §2a)
 
 ## 2a. Verification Findings
-- Paper PDF exists locally and was read end-to-end on 2026-04-10.
-- The paper describes a coherent system pipeline: SegFormer MiT-B3 semantic segmentation, metric ground projection, Bayesian filtering with semantic decay (`alpha = 0.1`), distance-transform landing spot selection (`rsafe = 3 m`), and a three-stage behavior tree.
-- The GitHub repo exists but is not a runnable reference implementation yet. Current state: one `preprint` commit, README only, no code, no weights, no environment file.
-- The paper reports system-level metrics but omits a complete training recipe for the segmentation model in the paper text. Backbone choice is specified; optimizer schedule and data recipe are not fully specified.
-- Shared dataset volume currently exposes `visdrone`; the full seven-dataset segmentation bundle is not yet clearly staged.
-- No independent reproduction was found during the initial check on 2026-04-10. This is expected given the paper is brand new, but it still lowers reproducibility confidence.
-- Verdict: DO NOT kill the project. Build the system scaffold from the paper, but treat paper-faithful training reproduction as blocked pending code / weight release or author clarification.
+- Paper PDF read end-to-end on 2026-04-10.
+- System pipeline: SegFormer MiT-B3 → metric projection → Bayesian filter
+  (`alpha = 0.1`) → distance-transform landing (`rsafe = 3 m`) → three-stage
+  behavior tree.
+- GitHub repo exists (one preprint commit, README only, no code or weights).
+- Paper omits a full training recipe.
+- Shared dataset volume currently exposes `visdrone`; full seven-dataset
+  bundle not yet staged.
+- No independent reproductions yet — expected for a brand-new paper.
+- Verdict: **BUILD READY, TRAINING BLOCKED**. Do NOT kill the project.
 
-## 3. Datasets
+## 3. Status (2026-04-11)
 
-### Required for this paper
-| Dataset | Size | URL | Format | Phase Needed |
-|---------|------|-----|--------|-------------|
-| 1.8M Mega UAV | ~1.8M imgs | Internal | YOLO format | Phase 2-3 |
-| VisDrone | ~10K imgs | github.com/VisDrone | COCO | Phase 2 |
-| UAVDT | ~80K frames | uavdt.github.io | MOT | Phase 2 |
+### Done
+- [x] Paper read end-to-end
+- [x] Reference repo verified (empty)
+- [x] Initial code scaffold (PRD-01 + seed of PRD-02/03)
+- [x] **PRD-02** — Real SegFormer adapter, paper-faithful mapping, hardened landing selector
+- [x] **PRD-03** — Pipeline hardening, YOLO26 human-prior fusion, CLI with `--backend`
+- [x] **PRD-04** — Evaluation harness, training stub, e2e tests, EVAL_REPORT.md
+- [x] **PRD-05** — FastAPI `/health` `/ready` `/predict`, Dockerfile.serve, docker-compose.serve.yml
+- [x] **PRD-06** — ROS2 node + launch file + anima_module.yaml
+- [x] **PRD-07** — TRAINING_REPORT.md, export_trt.py (staged), check_runtime.py
+- [x] 25 tests passing (config, mapping, landing, segmentation, behavior, pipeline, api, ros2 helpers)
+- [x] Module venv isolated (.venv with numpy, opencv-headless, pydantic, pytest)
+- [x] Hero image generated via /anima-create-hero (hero.png)
 
-### Check shared volume first
-/Volumes/AIFlowDev/RobotFlowLabs/datasets/
-Many datasets are shared across projects. Check before downloading.
+### TODO (unblocked by this session)
+- [ ] Wait for NIGHTHAWK DONE.flag or free GPU 0/1
+- [ ] Clone SafeLand upstream when weights ship
+- [ ] Replace `scripts/train.py` stub with real SegFormer finetune loop
+- [ ] Re-run evaluation against staged data with real weights
+- [ ] Export ONNX + TRT FP16 + TRT FP32 via `scripts/export_trt.py --stage all`
+- [ ] Push to HF `ilessio-aiflowlab/project_hovawart`
 
-### Download
-`bash scripts/download_data.sh`
+### Blocking
+- GPU contention: NIGHTHAWK owns GPUs 2-7 until mid next week
+- SafeLand weights not public
+- Full seven-dataset paper bundle not staged
+
+### Downloads Needed (not yet triggered)
+- SegFormer MiT-B3 pretrained backbone — ~200 MB — `hf download nvidia/mit-b3`
+- SafeLand finetuned weights — unknown — upstream release pending
+- FloodNet, Semantic Drone Dataset, UAVid, VDD — multiple GB each — paper refs [33]-[39]
 
 ## 4. Hardware
 - **Mac Studio M-series**: MLX development
-- **GPU Server (Vast.ai)**: CUDA training
+- **GPU Server (L4)**: CUDA training
 - **ZED 2i**: Stereo perception
 - **Unitree L2 LiDAR**: 3D fusion
 
 ## 5. Infrastructure
-- **Datasets**: /Volumes/AIFlowDev/RobotFlowLabs/datasets/
+- **Datasets**: /Volumes/AIFlowDev/RobotFlowLabs/datasets/ (and /mnt/forge-data/datasets/)
 - **ROS2 Bridge**: anima-ros2-bridge
 - **Simulator**: anima-Ros2-Gazebo (`docker compose up`)
-- **GPU Server**: Vast.ai RTX 4090
+- **GPU Server**: L4 x8, shared with the wave-10 siblings
+- **Artifacts**: /mnt/artifacts-datai/checkpoints/project_hovawart
 
-## 6. Active Execution Backlog
-- [x] Read paper completely
-- [x] Check reference repo (clone, inspect current status)
-- [x] Verify reported metrics are plausible at system level
-- [x] Check for independent reproductions
-- [x] Identify required datasets
-- [x] Check shared dataset volume for existing data
-- [x] Write initial dataset inventory script
-- [x] Design module architecture (update PRD.md)
-- [x] Implement Phase 1: scaffold + synthetic tests
-- [ ] Implement Phase 2: reproduce on reference dataset
-- [ ] Implement Phase 3: adapt to our hardware
-- [ ] Implement Phase 4: integration (ROS2 + Simulator + Docker)
-
-## 7. Session Log
+## 6. Session Log
 | Date | Agent | What happened | Next |
 |------|-------|---------------|------|
 | 2026-04-10 | ANIMA Research Agent | Project scaffolded, mandatory docs created | Read paper, verify, clone repo |
-| 2026-04-10 | Codex | Read paper, verified repo and datasets, generated PRD suite, created initial SafeLand implementation scaffold, documented red flags | Add real segmentation weights path, complete ROS2/API layers, reproduce on available data |
+| 2026-04-10 | Codex | Paper read, repo verified, PRD suite generated, initial SafeLand scaffold | Real segmentation weights path, complete ROS2/API layers, reproduce on available data |
+| 2026-04-11 | Claude Opus 4.6 | PRDs 02-07 built end-to-end in 5 commits; tests 25 passing; hero image generated; eval + training stubs in place; nothing launched on GPU per NIGHTHAWK rule | Training when GPU gate clears |

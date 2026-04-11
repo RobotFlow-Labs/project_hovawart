@@ -1,0 +1,90 @@
+module:
+  name: project_hovawart
+  codename: HOVAWART
+  wave: 10
+  theme: WARDOG
+  tier: T2
+  defense_score: 40
+
+paper:
+  title: "SafeLand: Safe Autonomous Landing with Bayesian Semantic Mapping"
+  arxiv_id: "2603.17430"
+  repo: "https://github.com/markus-42/SafeLand"
+  status: ALMOST
+
+owner:
+  github: RobotFlow-Labs
+  agent: hovawart-codex
+
+entrypoints:
+  cli: "python -m anima_hovawart"
+  train: "python scripts/train.py"
+  eval: "python scripts/evaluate_public_data.py"
+  serve: "uvicorn anima_hovawart.api:build_app --factory --host 0.0.0.0 --port 8000"
+  ros2: "ros2 launch anima_hovawart hovawart.launch.py"
+
+docker:
+  serve:
+    image: anima-hovawart:serve
+    dockerfile: docker/Dockerfile.serve
+    compose: docker-compose.serve.yml
+    port: 8000
+  train:
+    image: anima-hovawart:train
+    dockerfile: docker/Dockerfile
+
+ros2:
+  node: hovawart_safeland
+  subscribes:
+    - "/camera/image_raw"
+    - "/mavros/altitude"
+    - "/hovawart/dynamic_obstacle"
+  publishes:
+    - "/hovawart/landing_candidate"
+    - "/hovawart/landing_decision"
+  launch: launch/hovawart.launch.py
+
+compute:
+  backends:
+    - auto
+    - cuda
+    - mlx
+    - cpu
+  batch_size_cuda: 16
+  batch_size_mlx: 4
+  gpu_vram_min_gb: 6
+  gpu_vram_recommended_gb: 16
+
+artifacts:
+  checkpoints: "/mnt/artifacts-datai/checkpoints/project_hovawart"
+  logs: "/mnt/artifacts-datai/logs/project_hovawart"
+  exports: "/mnt/artifacts-datai/exports/project_hovawart"
+
+datasets:
+  required:
+    - name: "1.8M Mega UAV"
+      status: pending
+    - name: "VisDrone"
+      status: staged
+      path: "/Volumes/AIFlowDev/RobotFlowLabs/datasets/wave10_staging/visdrone"
+    - name: "UAVDT"
+      status: pending
+    - name: "FloodNet"
+      status: pending
+    - name: "Semantic Drone Dataset"
+      status: pending
+    - name: "UAVid"
+      status: pending
+    - name: "VDD"
+      status: pending
+
+gates:
+  training: blocked
+  training_reason: "GPUs reserved for NIGHTHAWK mega-dataset; SafeLand weights not public"
+  serving: ready_degraded
+  ros2: ready
+
+metrics_targets:
+  segmentation_miou: 70.22
+  landing_success_pct: 95
+  human_false_negatives: 0
