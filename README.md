@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero.png" alt="HOVAWART — SafeLand Hero" width="100%">
+</p>
+
 # ANIMA HOVAWART — Wave 10 WARDOG
 
 > **Paper**: SafeLand: Safe Autonomous Landing with Bayesian Semantic Mapping
