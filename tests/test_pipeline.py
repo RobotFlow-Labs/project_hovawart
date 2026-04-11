@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from anima_hovawart.config import load_config
 from anima_hovawart.pipeline import SafeLandPipeline
@@ -52,6 +53,18 @@ def test_pipeline_accepts_yolo26_human_boxes():
     # Person probability anywhere in the map must be > 0 because the box
     # forced a hard 1.0 person prior before the Bayesian update.
     assert result.person_probability_max > 0.0
+
+
+def test_pipeline_rejects_human_boxes_without_prior():
+    config = load_config("configs/default.toml")
+    pipeline = SafeLandPipeline(config)  # no human_prior wired
+    frame = _synthetic_frame(config)
+    with pytest.raises(RuntimeError, match="human_prior"):
+        pipeline.step(
+            frame=frame,
+            altitude_m=10.0,
+            human_boxes_xyxy=[(0, 0, 4, 4)],
+        )
 
 
 def test_pipeline_reset_clears_map_state():

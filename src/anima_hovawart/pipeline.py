@@ -91,8 +91,15 @@ class SafeLandPipeline:
     ) -> SafeLandStepResult:
         probabilities = self.segmenter.infer(frame)
 
-        # Optional YOLO26 human-prior veto before registration.
-        if human_boxes_xyxy and self.human_prior is not None:
+        # Optional YOLO26 human-prior veto before registration.  We refuse to
+        # silently drop human boxes: the whole point of the veto path is the
+        # zero-false-negative safety rule, so a missing prior is an error.
+        if human_boxes_xyxy:
+            if self.human_prior is None:
+                raise RuntimeError(
+                    "human_boxes_xyxy provided but pipeline has no human_prior; "
+                    "construct SafeLandPipeline(config, human_prior=Yolo26HumanPrior(...))"
+                )
             probabilities = self.human_prior.apply_boxes(
                 semantic_probabilities=probabilities,
                 class_names=self.class_names,

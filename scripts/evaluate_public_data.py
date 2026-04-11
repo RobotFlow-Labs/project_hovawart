@@ -136,7 +136,10 @@ def _build_report(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evaluate HOVAWART pipeline.")
     parser.add_argument("--config", default="configs/default.toml")
-    parser.add_argument("--data-root", default=None, help="Staged public data root.")
+    # NOTE: when weights are unblocked, a ``--data-root`` flag will be added
+    # here to walk staged public datasets.  The current harness is synthetic
+    # only on purpose (see EVAL_REPORT.md §Status), so we do not expose a
+    # flag that would silently do nothing.
     parser.add_argument("--weights", default=None, help="Optional SafeLand weights.")
     parser.add_argument("--frames", type=int, default=32, help="Synthetic frame count.")
     parser.add_argument("--out", default="EVAL_REPORT.md")

@@ -124,7 +124,8 @@ def build_node(config_path: str = "configs/default.toml", weights_path: str | No
             self.pub_candidate.publish(String(data=json.dumps(result.candidate)))
             self.pub_decision.publish(String(data=json.dumps(result.decision)))
 
-    rclpy.init()
+    if not rclpy.ok():
+        rclpy.init()
     return HovawartNode()
 
 

@@ -29,7 +29,7 @@ from .pipeline import SafeLandPipeline
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="anima_hovawart",
-        description="SafeLand SafeLand synthetic smoke runner (HOVAWART).",
+        description="SafeLand synthetic smoke runner (HOVAWART).",
     )
     parser.add_argument(
         "--config",

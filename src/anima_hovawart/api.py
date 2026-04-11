@@ -16,6 +16,7 @@ This module keeps its FastAPI imports lazy so unit tests that import
 from __future__ import annotations
 
 import base64
+import binascii
 import logging
 import os
 from dataclasses import dataclass
@@ -42,7 +43,7 @@ def _decode_frame(frame_b64: str, height: int, width: int) -> np.ndarray:
     """Decode a base64 RGB byte buffer into an ``(H, W, 3) uint8`` array."""
     try:
         raw = base64.b64decode(frame_b64, validate=True)
-    except (ValueError, base64.binascii.Error) as exc:
+    except (ValueError, binascii.Error) as exc:
         raise ValueError(f"frame is not valid base64: {exc}") from exc
 
     expected = height * width * 3
