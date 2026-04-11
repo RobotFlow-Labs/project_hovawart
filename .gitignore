@@ -17,3 +17,4 @@ outputs/
 *.log
 .DS_Store
 references/
+EVAL_REPORT.json

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import Enum
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 PAPER_CLASS_ORDER = [
@@ -54,6 +54,11 @@ class BehaviorState(str, Enum):
 
 
 class BehaviorDecision(BaseModel):
+    # ``use_enum_values`` makes ``model_dump()`` emit plain strings instead of
+    # ``<BehaviorState.COMMIT: 'commit'>``.  This keeps JSON / markdown exports
+    # clean and prevents repr leakage into reports and the ROS2 bridge.
+    model_config = ConfigDict(use_enum_values=True)
+
     state: BehaviorState
     action: str
     reason: str

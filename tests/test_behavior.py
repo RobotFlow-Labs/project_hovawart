@@ -34,31 +34,31 @@ def _candidate() -> LandingCandidate:
 def test_dynamic_obstacle_always_holds():
     ctrl = _controller()
     decision = ctrl.step(altitude_m=1.0, candidate=_candidate(), dynamic_obstacle=True)
-    assert decision.state is BehaviorState.HOLD
+    assert decision.state == BehaviorState.HOLD.value
 
 
 def test_no_candidate_stays_in_search():
     ctrl = _controller()
     decision = ctrl.step(altitude_m=10.0, candidate=None)
-    assert decision.state is BehaviorState.SEARCH
+    assert decision.state == BehaviorState.SEARCH.value
 
 
 def test_above_search_altitude_moves_over_candidate():
     ctrl = _controller()
     decision = ctrl.step(altitude_m=20.0, candidate=_candidate())
-    assert decision.state is BehaviorState.MOVE_ABOVE_CANDIDATE
+    assert decision.state == BehaviorState.MOVE_ABOVE_CANDIDATE.value
 
 
 def test_between_search_and_commit_descends():
     ctrl = _controller()
     decision = ctrl.step(altitude_m=8.0, candidate=_candidate())
-    assert decision.state is BehaviorState.DESCEND
+    assert decision.state == BehaviorState.DESCEND.value
 
 
 def test_below_commit_altitude_commits():
     ctrl = _controller()
     decision = ctrl.step(altitude_m=1.5, candidate=_candidate())
-    assert decision.state is BehaviorState.COMMIT
+    assert decision.state == BehaviorState.COMMIT.value
 
 
 def test_invalid_altitude_ordering_rejected():
